@@ -1,0 +1,110 @@
+# port-cc-executor
+
+Runs **Claude Code on your own machine** as an executor of the Port Software Factory.
+
+It's an [Ocean](https://github.com/port-labs/ocean) integration that publishes a
+`factory-executor` definition. A factory stage with the `external_worker` executor
+that points at this integration's installation runs here:
+
+1. The factory runs the integration's `start_claude_session` action, with the stage's
+   settings, the task envelope and the prompt.
+2. The integration starts `claude -p` in the stage's working directory, in the
+   background, and returns its `sessionId` at once.
+3. Claude does the work and reports to the factory: progress, artifacts, then an outcome
+   (`success`, `needs_info`, `changes_requested` or `failed`).
+4. When the factory needs more (answers, feedback, a retry), it runs the action again with
+   the `sessionId`, and Claude continues the same session (`claude --resume`).
+5. Cancelling the work item runs `cancel_claude_session`, which stops the session and the
+   tools it started.
+
+The integration only polls Port for runs (outbound), so it works on a laptop behind NAT.
+
+## How the agent reports
+
+- **The stage has an execution identity** (actor or service account): Claude gets Port
+  MCP, authenticated as that identity, and reports with `report_work_item`. The MCP config
+  holding the token is written with mode 0600 and deleted when the session ends.
+- **No execution identity**: Claude reports over HTTP to the task's report URL, with the
+  integration's Port token, which it reads from `$PORT_AUTHORIZATION`. That token belongs
+  to your org credentials, so use this mode only on a machine you trust.
+
+If `claude` exits with an error, the integration reports `failed` for the stage itself,
+with the end of the session log, so the stage doesn't wait for its deadline.
+
+## Stage settings
+
+| Setting          | Required | Meaning                                                                   |
+| ---------------- | -------- | ------------------------------------------------------------------------- |
+| `workdir`        | yes      | Absolute path of the repo Claude works in; must be under `allowedWorkdirRoots` |
+| `model`          |          | `opus`, `sonnet`, ... (default: the CLI default)                          |
+| `permissionMode` |          | `default`, `acceptEdits` (default), `plan`, `bypassPermissions`           |
+| `allowedTools`   |          | Comma-separated, e.g. `Bash(git:*),Bash(npm test:*)`                      |
+| `maxTurns`       |          | Stop after this many agent turns                                          |
+
+Nobody can answer a permission prompt in a background session. Allow the tools a
+stage needs in `allowedTools`, or in the repo's `.claude/settings.json`.
+
+## Setup
+
+Requirements: [uv](https://docs.astral.sh/uv/), and the `claude` CLI logged in.
+
+1. Your Port org needs the `FACTORY_CUSTOM_EXECUTORS` feature flag.
+2. Configure:
+
+   ```sh
+   cp .env.example .env   # fill in your Port client id/secret and allowed workdir roots
+   uv sync
+   ```
+
+3. Run:
+
+   ```sh
+   uv run ocean sail      # or: uv run python debug.py
+   ```
+
+   On start the integration publishes its definitions. Port then lists it in
+   `GET /v1/factory/executor-installations`.
+
+4. In a factory line, give a stage:
+
+   ```json
+   {
+     "executor": "external_worker",
+     "executor_settings": {
+       "installation_id": "port-cc-executor-macbook",
+       "config": { "workdir": "/Users/you/src/my-project", "model": "opus" }
+     }
+   }
+   ```
+
+   Add `"execution_identity"` to have the agent act and report as a user or service
+   account.
+
+### Integration configuration
+
+| Env var                                          | Default  |                                       |
+| ------------------------------------------------ | -------- | ------------------------------------- |
+| `OCEAN__INTEGRATION__CONFIG__ALLOWED_WORKDIR_ROOTS` | required | Comma-separated folders           |
+| `OCEAN__INTEGRATION__CONFIG__CLAUDE_PATH`         | `claude` | The CLI to run                        |
+| `OCEAN__INTEGRATION__CONFIG__MAX_CONCURRENT_SESSIONS` | `2`  | Sessions that may run at once         |
+| `PORT_CC_EXECUTOR_HOME`                           | `~/.port-cc-executor` | Session logs and process ids |
+
+Session logs (Claude's `stream-json` output) are at
+`~/.port-cc-executor/sessions/<sessionId>.log`.
+
+## Known limits
+
+- The sessions are not in Port's catalog: `_agent_session`'s `provider` is an enum, and
+  this executor isn't one of its values. Resume and cancel work, but the stage run has no
+  session link.
+- Without an execution identity, the agent's token is an org token that expires. A
+  session that runs longer than the token's lifetime can't report at the end; give long
+  stages an execution identity.
+
+## Development
+
+```sh
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+uv run mypy port_cc_executor integration.py main.py
+```

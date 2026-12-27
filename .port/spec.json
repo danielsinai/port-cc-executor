@@ -1,0 +1,30 @@
+{
+  "title": "Claude Code (local)",
+  "description": "Runs Claude Code on your own machine as a Port Software Factory executor",
+  "icon": "Claude",
+  "features": [],
+  "saas": { "enabled": false },
+  "actionsProcessingEnabled": true,
+  "configurations": [
+    {
+      "name": "allowedWorkdirRoots",
+      "type": "string",
+      "required": true,
+      "description": "Comma-separated folders a stage's workdir must be under, for example /Users/me/src"
+    },
+    {
+      "name": "claudePath",
+      "type": "string",
+      "required": false,
+      "default": "claude",
+      "description": "The claude binary to run"
+    },
+    {
+      "name": "maxConcurrentSessions",
+      "type": "integer",
+      "required": false,
+      "default": 2,
+      "description": "How many Claude sessions may run at once"
+    }
+  ]
+}
