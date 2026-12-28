@@ -35,6 +35,9 @@ PARENT_SESSION_ENV = (
     "CLAUDE_CODE_MESSAGING_SOCKET",
     "CLAUDE_CODE_MESSAGING_TOKEN",
 )
+# Claude Code prefers these to your `claude` login. Dropped unless the integration is
+# configured to bill an API key, so sessions run on your subscription like your terminal.
+API_KEY_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
 
 
 class SessionError(Exception):
@@ -75,10 +78,12 @@ class SessionManager:
         claude_path: str = "claude",
         state_dir: Path = DEFAULT_STATE_DIR,
         max_concurrent: int = 2,
+        use_api_key: bool = False,
     ) -> None:
         self._claude_path = claude_path
         self._state_dir = state_dir
         self._max_concurrent = max_concurrent
+        self._use_api_key = use_api_key
         self._processes: dict[str, asyncio.subprocess.Process] = {}
         self._cancelled: set[str] = set()
         self._watchers: set[asyncio.Task[None]] = set()
@@ -230,9 +235,9 @@ class SessionManager:
         except Exception:  # noqa: BLE001 - a failed report must not kill the watcher
             logger.exception("Handling the end of a Claude session failed", session_id=session_id)
 
-    @staticmethod
-    def _env(request: LaunchRequest) -> dict[str, str]:
-        env = {k: v for k, v in os.environ.items() if k not in PARENT_SESSION_ENV}
+    def _env(self, request: LaunchRequest) -> dict[str, str]:
+        dropped = PARENT_SESSION_ENV if self._use_api_key else PARENT_SESSION_ENV + API_KEY_ENV
+        env = {k: v for k, v in os.environ.items() if k not in dropped}
         return {**env, **request.env}
 
     def _write_mcp_config(self, request: LaunchRequest) -> None:

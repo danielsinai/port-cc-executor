@@ -11,6 +11,7 @@ from port_cc_executor.sessions import LaunchRequest, SessionError, SessionExit, 
 # Stands in for claude: records its arguments and stdin, then exits or sleeps.
 FAKE_CLAUDE = """#!/bin/sh
 printf '%s\\n' "$@" > "$FAKE_OUT/args"
+env > "$FAKE_OUT/env"
 cat > "$FAKE_OUT/stdin"
 [ -n "$MCP_FILE_CHECK" ] && cp "$MCP_FILE_CHECK" "$FAKE_OUT/mcp.json"
 case "$FAKE_MODE" in
@@ -152,3 +153,25 @@ async def test_rejects_a_missing_binary(tmp_path: Path) -> None:
     manager = SessionManager(str(tmp_path / "nope"), tmp_path / "state")
     with pytest.raises(SessionError, match="Could not run"):
         await manager.launch(_request(tmp_path), lambda _: asyncio.sleep(0))
+
+
+async def test_uses_the_claude_login_not_an_api_key(
+    manager: SessionManager, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setenv("CLAUDECODE", "1")
+    await asyncio.wait_for(await _launch(manager, _request(tmp_path)), 10)
+
+    env = (tmp_path / "env").read_text()
+    assert "ANTHROPIC_API_KEY" not in env
+    assert "CLAUDECODE" not in env
+
+
+async def test_keeps_the_api_key_when_configured(
+    tmp_path: Path, fake_claude: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    manager = SessionManager(str(fake_claude), tmp_path / "state", use_api_key=True)
+    await asyncio.wait_for(await _launch(manager, _request(tmp_path)), 10)
+
+    assert "ANTHROPIC_API_KEY=sk-test" in (tmp_path / "env").read_text()

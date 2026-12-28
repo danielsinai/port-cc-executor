@@ -3,7 +3,9 @@
   "description": "Runs Claude Code on your own machine as a Port Software Factory executor",
   "icon": "Claude",
   "features": [],
-  "saas": { "enabled": false },
+  "saas": {
+    "enabled": false
+  },
   "actionsProcessingEnabled": true,
   "configurations": [
     {
@@ -25,6 +27,13 @@
       "required": false,
       "default": 2,
       "description": "How many Claude sessions may run at once"
+    },
+    {
+      "name": "useAnthropicApiKey",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Let sessions use ANTHROPIC_API_KEY from the environment. Off: they use your claude login, like your terminal"
     }
   ]
 }

@@ -24,9 +24,11 @@ The integration only polls Port for runs (outbound), so it works on a laptop beh
 - **The stage has an execution identity** (actor or service account): Claude gets Port
   MCP, authenticated as that identity, and reports with `report_work_item`. The MCP config
   holding the token is written with mode 0600 and deleted when the session ends.
-- **No execution identity**: Claude reports over HTTP to the task's report URL, with the
-  integration's Port token, which it reads from `$PORT_AUTHORIZATION`. That token belongs
-  to your org credentials, so use this mode only on a machine you trust.
+- **No execution identity**: Claude reports over HTTP with the integration's Port token,
+  which it reads from `$PORT_AUTHORIZATION`. The integration builds the report URL from
+  Port's API URL and never uses `task.report.url`, which arrives as a run input, so the
+  token can't be sent elsewhere. The token belongs to your org credentials, so use this
+  mode only on a machine you trust.
 
 If `claude` exits with an error, the integration reports `failed` for the stage itself,
 with the end of the session log, so the stage doesn't wait for its deadline.
@@ -47,6 +49,10 @@ stage needs in `allowedTools`, or in the repo's `.claude/settings.json`.
 ## Setup
 
 Requirements: [uv](https://docs.astral.sh/uv/), and the `claude` CLI logged in.
+
+Sessions run on your `claude` login, exactly like `claude` in your terminal:
+`ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` are dropped from their environment. Set
+`OCEAN__INTEGRATION__CONFIG__USE_ANTHROPIC_API_KEY=true` to bill an API key instead.
 
 1. Your Port org needs the `FACTORY_CUSTOM_EXECUTORS` feature flag.
 2. Configure:
@@ -87,6 +93,7 @@ Requirements: [uv](https://docs.astral.sh/uv/), and the `claude` CLI logged in.
 | `OCEAN__INTEGRATION__CONFIG__ALLOWED_WORKDIR_ROOTS` | required | Comma-separated folders           |
 | `OCEAN__INTEGRATION__CONFIG__CLAUDE_PATH`         | `claude` | The CLI to run                        |
 | `OCEAN__INTEGRATION__CONFIG__MAX_CONCURRENT_SESSIONS` | `2`  | Sessions that may run at once         |
+| `OCEAN__INTEGRATION__CONFIG__USE_ANTHROPIC_API_KEY` | `false` | Let sessions use `ANTHROPIC_API_KEY` |
 | `PORT_CC_EXECUTOR_HOME`                           | `~/.port-cc-executor` | Session logs and process ids |
 
 Session logs (Claude's `stream-json` output) are at

@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Literal
 
 from port_ocean.core.handlers.actions.action_input import AbstractActionInput
+from port_ocean.core.handlers.factory_executor.task import FactoryTaskEnvelope
 from pydantic import BaseModel, Field
 
 PermissionMode = Literal["default", "acceptEdits", "plan", "bypassPermissions"]
@@ -56,7 +57,7 @@ class StartSessionInputs(AbstractActionInput):
     sessionId: str | None = Field(
         default=None, description="Session to continue. Empty: start a new one."
     )
-    task: dict[str, Any] | None = Field(
+    task: FactoryTaskEnvelope | None = Field(
         default=None, description="The factory task envelope behind the prompt."
     )
     workdir: str

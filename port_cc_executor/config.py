@@ -40,4 +40,5 @@ def session_manager() -> SessionManager:
         claude_path=str(config.get("claude_path") or "claude"),
         state_dir=state_dir,
         max_concurrent=int(config.get("max_concurrent_sessions") or 2),
+        use_api_key=bool(config.get("use_anthropic_api_key")),
     )
