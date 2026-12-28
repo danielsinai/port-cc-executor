@@ -100,11 +100,39 @@ Sessions run on your `claude` login, exactly like `claude` in your terminal:
 Session logs (Claude's `stream-json` output) are at
 `~/.port-cc-executor/sessions/<sessionId>.log`.
 
+## Agents and sessions in Port's catalog
+
+**Agents** are named Claude Code configurations: model, instructions (added to the system
+prompt), permission mode, allowed tools and max turns. They are stored on this machine in
+`~/.port-cc-executor/agents.json`. A stage picks one with its `agentId` setting, and any
+setting the stage sets itself wins. Stages that name no agent run on the default agent,
+`claude-code`.
+
+Manage them from Port through the integration's actions, for example from Port workflows
+with a self-service trigger and an integration action node
+(`integrationProvider: port-cc-executor`):
+
+| Action | Inputs |
+| --- | --- |
+| `create_claude_agent` | `name`, and optionally `model`, `instructions`, `permissionMode`, `allowedTools`, `maxTurns` |
+| `update_claude_agent` | `agentId`, and the fields to change. A null field is left as is, and `""` clears it |
+| `archive_claude_agent` | `agentId`. Stages can no longer run on an archived agent |
+
+**Sessions** are recorded with their agent, work item, status (`running`, `ended`,
+`failed`, `cancelled`), repository, branch, the pull requests they touched, and token
+usage and cost from Claude's `stream-json` result.
+
+Both are written to Port as `_agent` and `_agent_session` entities when they change, and
+on each resync (`OCEAN__SCHEDULED_RESYNC_INTERVAL`), with provider `claude_code` and
+identifiers `claude_code:<id>`. The factory links a stage run to its session by
+`external_id`, which is the `sessionId`.
+
+> Port only accepts six built-in providers on `_agent` and `_agent_session` until
+> port-labs/Port#26422 ships and the factory blueprints of the org are migrated. Until
+> then Port rejects these entities. The integration logs it and keeps working.
+
 ## Known limits
 
-- The sessions are not in Port's catalog: `_agent_session`'s `provider` is an enum, and
-  this executor isn't one of its values. Resume and cancel work, but the stage run has no
-  session link.
 - Without an execution identity, the agent's token is an org token that expires. A
   session that runs longer than the token's lifetime can't report at the end; give long
   stages an execution identity.

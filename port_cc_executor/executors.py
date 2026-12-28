@@ -18,7 +18,21 @@ from port_ocean.core.handlers.webhook.abstract_webhook_processor import (
 )
 from port_ocean.core.models import IntegrationRun, WorkflowNodeRun
 
-from port_cc_executor.config import allowed_workdir_roots, resolve_workdir, session_manager
+from port_cc_executor.catalog import (
+    ObjectKind,
+    SessionRecord,
+    now,
+    publish,
+    read_git,
+    read_usage,
+)
+from port_cc_executor.config import (
+    agent_store,
+    allowed_workdir_roots,
+    resolve_workdir,
+    session_manager,
+    session_store,
+)
 from port_cc_executor.sessions import LaunchRequest, SessionError, SessionExit
 from port_cc_executor.settings import CancelSessionInputs, StartSessionInputs
 
@@ -105,6 +119,12 @@ class StartClaudeSessionExecutor(_ClaudeExecutor):
         inputs = StartSessionInputs.from_execution_properties(run.execution_properties)
         workdir = resolve_workdir(inputs.workdir, allowed_workdir_roots())
         task = inputs.task
+        agents = agent_store()
+        agent = agents.get(inputs.agentId) if inputs.agentId else agents.ensure_default()
+        if agent is None:
+            raise SessionError(f"There is no Claude Code agent {inputs.agentId!r}")
+        if agent.archived_at:
+            raise SessionError(f"The Claude Code agent {agent.id!r} is archived")
 
         resume = bool(inputs.sessionId)
         session_id = inputs.sessionId or str(uuid.uuid4())
@@ -130,28 +150,39 @@ class StartClaudeSessionExecutor(_ClaudeExecutor):
             }
             append_system_prompt = HTTP_REPORT_PROMPT
 
+        git_prompt = None
         if inputs.gitAccessToken:
             env |= git_token_env(inputs.gitAccessToken)
-            append_system_prompt = "\n\n".join(
-                part for part in (append_system_prompt, GIT_TOKEN_PROMPT) if part
+            git_prompt = GIT_TOKEN_PROMPT
+        append_system_prompt = (
+            "\n\n".join(
+                part for part in (agent.instructions, append_system_prompt, git_prompt) if part
             )
+            or None
+        )
 
+        # The stage's own settings win over the agent's.
         request = LaunchRequest(
             session_id=session_id,
             resume=resume,
             prompt=inputs.prompt,
             workdir=workdir,
-            model=inputs.model,
-            permission_mode=inputs.permissionMode or DEFAULT_PERMISSION_MODE,
-            allowed_tools=inputs.tool_list(),
-            max_turns=inputs.maxTurns,
+            model=inputs.model or agent.model,
+            permission_mode=(
+                inputs.permissionMode or agent.permissionMode or DEFAULT_PERMISSION_MODE
+            ),
+            allowed_tools=inputs.tool_list() or _tools(agent.allowedTools),
+            max_turns=inputs.maxTurns or agent.maxTurns,
             append_system_prompt=append_system_prompt,
             mcp_url=mcp_url,
             mcp_authorization=mcp_authorization,
             env=env,
         )
         manager = session_manager()
-        await manager.launch(request, _report_failure_on_exit(task))
+        await manager.launch(request, _on_session_exit(task))
+        await publish(
+            ObjectKind.SESSION, _record_start(session_id, agent.id, str(workdir), task).raw()
+        )
 
         verb = "Resumed" if resume else "Started"
         await ocean.port_client.post_run_log(
@@ -160,7 +191,7 @@ class StartClaudeSessionExecutor(_ClaudeExecutor):
             f"Log: {manager.log_path(session_id)}",
             should_raise=False,
         )
-        _set_output(run, {"dispatched": True, "sessionId": session_id})
+        _set_output(run, {"dispatched": True, "sessionId": session_id, "agentId": agent.id})
         await ocean.port_client.report_run_completed(
             run,
             True,
@@ -177,6 +208,12 @@ class CancelClaudeSessionExecutor(_ClaudeExecutor):
     async def execute(self, run: IntegrationRun) -> None:
         inputs = CancelSessionInputs.from_execution_properties(run.execution_properties)
         stopped = await session_manager().cancel(inputs.sessionId)
+        # A running session is marked when it exits. One that this machine lost track of
+        # (for example after a restart) is marked here.
+        record = session_store().get(inputs.sessionId)
+        if not stopped and record and record.status == "running":
+            record.status, record.ended_at = "cancelled", now()
+            await publish(ObjectKind.SESSION, session_store().put(record).raw())
         message = (
             f"Stopped Claude Code session {inputs.sessionId}"
             if stopped
@@ -209,14 +246,47 @@ async def report_work_item(task: FactoryTaskEnvelope, body: dict[str, Any]) -> h
     raise AssertionError("unreachable")
 
 
-def _report_failure_on_exit(task: FactoryTaskEnvelope | None) -> Any:
-    """When claude crashes, tell the factory, so the stage fails now and not at its deadline.
+def _tools(allowed: str | None) -> list[str]:
+    return [tool.strip() for tool in (allowed or "").split(",") if tool.strip()]
 
-    A clean exit is left alone: the agent has reported its outcome by itself, and the
+
+def _record_start(
+    session_id: str, agent_id: str, workdir: str, task: FactoryTaskEnvelope | None
+) -> SessionRecord:
+    """Store a new session, or mark a resumed one as running again."""
+    store = session_store()
+    record = store.get(session_id) or SessionRecord(
+        id=session_id,
+        agent_id=agent_id,
+        title=(f"{task.work_item.title} · {task.stage.title}" if task else "Claude Code session"),
+        workdir=workdir,
+        work_item=task.work_item.identifier if task else None,
+    )
+    record.status, record.ended_at = "running", None
+    if task:
+        record.stage_run = task.stage_run
+    read_git(workdir, record)
+    return store.put(record)
+
+
+def _on_session_exit(task: FactoryTaskEnvelope | None) -> Any:
+    """Record how the session ended, and fail the try at once when claude crashed.
+
+    A clean exit is not reported: the agent has reported its outcome by itself, and the
     factory flags a try that ended without one.
     """
 
     async def on_exit(result: SessionExit) -> None:
+        store = session_store()
+        if record := store.get(result.session_id):
+            record.status = (
+                "cancelled" if result.cancelled else "ended" if result.returncode == 0 else "failed"
+            )
+            record.ended_at = now()
+            read_usage(session_manager().log_path(result.session_id), record)
+            read_git(record.workdir, record)
+            await publish(ObjectKind.SESSION, store.put(record).raw())
+
         if result.cancelled or result.returncode == 0 or task is None:
             return
         tail = result.log_tail.strip()[-REASON_LIMIT:]

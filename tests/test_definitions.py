@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import yaml
 from port_ocean.core.integration_definitions.syncer import build_definitions
 
 from integration import ClaudeCodeIntegration
@@ -18,6 +19,7 @@ def test_publishes_a_factory_executor() -> None:
     assert executor["actions"]["cancel"]["name"] == "cancel_claude_session"
     assert executor["settingsSchema"]["required"] == ["workdir"]
     assert set(executor["settingsSchema"]["properties"]) == {
+        "agentId",
         "workdir",
         "model",
         "permissionMode",
@@ -32,9 +34,34 @@ def test_publishes_a_factory_executor() -> None:
 def test_publishes_both_actions_with_execution_identities() -> None:
     actions = build_definitions(ClaudeCodeIntegration, ROOT)["actions"].to_json_dict()
     names = {action["name"] for action in actions["actions"]}
-    assert names == {"start_claude_session", "cancel_claude_session"}
+    assert names == {
+        "start_claude_session",
+        "cancel_claude_session",
+        "create_claude_agent",
+        "update_claude_agent",
+        "archive_claude_agent",
+    }
 
 
 def test_spec_is_valid() -> None:
     spec = build_definitions(ClaudeCodeIntegration, ROOT)["spec"].to_json_dict()
     assert spec["type"] == "port-cc-executor"
+
+
+def test_publishes_agent_and_session_kinds() -> None:
+    ui = build_definitions(ClaudeCodeIntegration, ROOT)["port-app-config-ui"].to_json_dict()
+    assert set(ui["kinds"]) == {"agent", "session"}
+
+
+def test_default_mapping_writes_agents_and_linked_sessions() -> None:
+    config = yaml.safe_load((ROOT / ".port/resources/port-app-config.yml").read_text())
+    by_kind = {
+        resource["kind"]: resource["port"]["entity"]["mappings"] for resource in config["resources"]
+    }
+    assert by_kind["agent"]["blueprint"] == '"_agent"'
+    assert by_kind["session"]["blueprint"] == '"_agent_session"'
+    # The factory links a stage run to the session whose external_id is the sessionId.
+    assert by_kind["session"]["properties"]["external_id"] == ".id"
+    assert by_kind["session"]["relations"]["agent"] == by_kind["agent"]["identifier"].replace(
+        ".id", ".agent_id"
+    )

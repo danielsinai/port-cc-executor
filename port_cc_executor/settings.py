@@ -15,6 +15,15 @@ PermissionMode = Literal["default", "acceptEdits", "plan", "bypassPermissions"]
 class ClaudeStageSettings(BaseModel):
     """Settings of a factory stage, shown in the stage editor."""
 
+    agentId: str | None = Field(
+        default=None,
+        title="Agent",
+        description=(
+            "The Claude Code agent that runs the stage, as created from Port. Its model, "
+            "instructions and permissions apply unless the stage sets its own. Empty: the "
+            "default agent, claude-code."
+        ),
+    )
     workdir: str = Field(
         title="Working directory",
         description=(
@@ -70,6 +79,7 @@ class StartSessionInputs(AbstractActionInput):
         default=None, description="The factory task envelope behind the prompt."
     )
     workdir: str
+    agentId: str | None = None
     model: str | None = None
     permissionMode: PermissionMode | None = None
     allowedTools: str | None = None
@@ -84,3 +94,34 @@ class StartSessionInputs(AbstractActionInput):
 
 class CancelSessionInputs(AbstractActionInput):
     sessionId: str = Field(min_length=1)
+
+
+class AgentFields(AbstractActionInput):
+    """What an agent sets for the stages that run on it. A stage's own setting wins."""
+
+    model: str | None = Field(default=None, title="Model", description="opus, sonnet, ...")
+    instructions: str | None = Field(
+        default=None,
+        title="Instructions",
+        description="Appended to Claude Code's system prompt in every session of the agent.",
+    )
+    permissionMode: PermissionMode | None = Field(default=None, title="Permission mode")
+    allowedTools: str | None = Field(
+        default=None,
+        title="Allowed tools",
+        description='Comma-separated, for example "Bash(git:*),Bash(npm test:*)".',
+    )
+    maxTurns: int | None = Field(default=None, ge=1, title="Max turns")
+
+
+class CreateAgentInputs(AgentFields):
+    name: str = Field(min_length=1, max_length=100, title="Name")
+
+
+class UpdateAgentInputs(AgentFields):
+    agentId: str = Field(min_length=1, title="Agent ID")
+    name: str | None = Field(default=None, min_length=1, max_length=100, title="Name")
+
+
+class ArchiveAgentInputs(AbstractActionInput):
+    agentId: str = Field(min_length=1, title="Agent ID")

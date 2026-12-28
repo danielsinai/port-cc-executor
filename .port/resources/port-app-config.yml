@@ -1,1 +1,50 @@
-resources: []
+deleteDependentEntities: true
+createMissingRelatedEntities: true
+resources:
+  - kind: agent
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: '.provider + ":" + .id'
+          title: .name
+          blueprint: '"_agent"'
+          properties:
+            provider: .provider
+            external_id: .id
+            description: '"Claude Code, running on a developer machine"'
+            provider_status: .status
+            model: .model
+            instructions: .instructions
+            harness: '"claude-code"'
+            runtime: '"local"'
+            created_at: .created_at
+            updated_at: .updated_at
+            archived_at: .archived_at
+  - kind: session
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: '.provider + ":" + .id'
+          title: .title
+          blueprint: '"_agent_session"'
+          properties:
+            provider: .provider
+            external_id: .id
+            provider_status: .status
+            started_at: .started_at
+            updated_at: .updated_at
+            duration_seconds: .duration_seconds
+            repositories: .repositories
+            branches: .branches
+            pull_request_urls: .pull_request_urls
+            input_tokens: .input_tokens
+            output_tokens: .output_tokens
+            cache_read_tokens: .cache_read_tokens
+            cache_write_tokens: .cache_write_tokens
+            cost_usd: .cost_usd
+          relations:
+            agent: '.provider + ":" + .agent_id'

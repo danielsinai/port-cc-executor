@@ -8,6 +8,7 @@ from pathlib import Path
 
 from port_ocean.context.ocean import ocean
 
+from port_cc_executor.catalog import AgentStore, SessionStore
 from port_cc_executor.sessions import DEFAULT_STATE_DIR, SessionManager
 
 
@@ -32,13 +33,26 @@ def resolve_workdir(workdir: str, roots: list[Path]) -> Path:
     return resolved
 
 
+def state_dir() -> Path:
+    return Path(os.environ.get("PORT_CC_EXECUTOR_HOME", DEFAULT_STATE_DIR)).expanduser()
+
+
+@cache
+def agent_store() -> AgentStore:
+    return AgentStore(state_dir() / "agents.json")
+
+
+@cache
+def session_store() -> SessionStore:
+    return SessionStore(state_dir() / "sessions.json")
+
+
 @cache
 def session_manager() -> SessionManager:
     config = ocean.integration_config
-    state_dir = Path(os.environ.get("PORT_CC_EXECUTOR_HOME", DEFAULT_STATE_DIR)).expanduser()
     return SessionManager(
         claude_path=str(config.get("claude_path") or "claude"),
-        state_dir=state_dir,
+        state_dir=state_dir(),
         max_concurrent=int(config.get("max_concurrent_sessions") or 2),
         use_api_key=bool(config.get("use_anthropic_api_key")),
     )

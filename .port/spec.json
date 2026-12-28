@@ -2,7 +2,20 @@
   "title": "Claude Code (local)",
   "description": "Runs Claude Code on your own machine as a Port Software Factory executor",
   "icon": "Claude",
-  "features": [],
+  "features": [
+    {
+      "type": "exporter",
+      "section": "AI Agents",
+      "resources": [
+        {
+          "kind": "agent"
+        },
+        {
+          "kind": "session"
+        }
+      ]
+    }
+  ],
   "saas": {
     "enabled": false
   },
