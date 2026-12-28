@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
+from port_ocean.config.base import sensitive_field
 from port_ocean.core.handlers.actions.action_input import AbstractActionInput
 from port_ocean.core.handlers.factory_executor.task import FactoryTaskEnvelope
 from pydantic import BaseModel, Field
@@ -48,6 +49,14 @@ class ClaudeStageSettings(BaseModel):
         title="Max turns",
         description="Stop the session after this many agent turns.",
     )
+    gitAccessToken: str | None = sensitive_field(
+        default=None,
+        title="Git access token",
+        description=(
+            "The name of a Port organization secret holding a GitHub token. The session's "
+            "git and gh use it instead of the machine's own GitHub login."
+        ),
+    )
 
 
 class StartSessionInputs(AbstractActionInput):
@@ -65,6 +74,7 @@ class StartSessionInputs(AbstractActionInput):
     permissionMode: PermissionMode | None = None
     allowedTools: str | None = None
     maxTurns: int | None = Field(default=None, ge=1)
+    gitAccessToken: str | None = sensitive_field(default=None)
 
     def tool_list(self) -> list[str]:
         if not self.allowedTools:

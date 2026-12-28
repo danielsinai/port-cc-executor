@@ -42,6 +42,7 @@ with the end of the session log, so the stage doesn't wait for its deadline.
 | `permissionMode` |          | `default`, `acceptEdits` (default), `plan`, `bypassPermissions`           |
 | `allowedTools`   |          | Comma-separated, e.g. `Bash(git:*),Bash(npm test:*)`                      |
 | `maxTurns`       |          | Stop after this many agent turns                                          |
+| `gitAccessToken` |          | Name of a Port org secret with a GitHub token; the session's `git` and `gh` use it instead of your login |
 
 Nobody can answer a permission prompt in a background session. Allow the tools a
 stage needs in `allowedTools`, or in the repo's `.claude/settings.json`.

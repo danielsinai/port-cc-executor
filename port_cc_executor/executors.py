@@ -37,6 +37,33 @@ $PORT_REPORT_URL, $PORT_AUTHORIZATION and $PORT_STAGE_RUN are already set. A 409
 to a file."""
 
 
+GIT_TOKEN_PROMPT = """\
+git and gh authenticate to GitHub with $GH_TOKEN, a token for this session. Never print
+it, never write it to a file, and never put it in a remote URL."""
+
+
+def git_token_env(token: str) -> dict[str, str]:
+    """Make git and gh in the session use the token, not the machine's GitHub login.
+
+    gh reads GH_TOKEN. For git, the empty helper drops the helpers in the user's git config
+    (such as the keychain), then the next one answers with the token. The token stays in
+    the environment of the session's processes and is never written to disk.
+    """
+    return {
+        "GH_TOKEN": token,
+        "GITHUB_TOKEN": token,
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_CONFIG_COUNT": "2",
+        "GIT_CONFIG_KEY_0": "credential.helper",
+        "GIT_CONFIG_VALUE_0": "",
+        "GIT_CONFIG_KEY_1": "credential.helper",
+        "GIT_CONFIG_VALUE_1": (
+            '!f() { test "$1" = get && echo username=x-access-token && '
+            'echo "password=$GH_TOKEN"; }; f'
+        ),
+    }
+
+
 def report_url(task: FactoryTaskEnvelope) -> str:
     """Where to report the work item, on Port's API.
 
@@ -102,6 +129,12 @@ class StartClaudeSessionExecutor(_ClaudeExecutor):
                 "PORT_API_URL": ocean.port_client.auth.api_url,
             }
             append_system_prompt = HTTP_REPORT_PROMPT
+
+        if inputs.gitAccessToken:
+            env |= git_token_env(inputs.gitAccessToken)
+            append_system_prompt = "\n\n".join(
+                part for part in (append_system_prompt, GIT_TOKEN_PROMPT) if part
+            )
 
         request = LaunchRequest(
             session_id=session_id,

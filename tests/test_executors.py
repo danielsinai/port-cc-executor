@@ -1,3 +1,5 @@
+import os
+import subprocess
 from types import SimpleNamespace
 
 import pytest
@@ -44,3 +46,26 @@ def test_start_inputs_read_what_the_factory_sends() -> None:
     assert inputs.task is not None and inputs.task.stage_run == "sr_1"
     assert inputs.sessionId is None
     assert inputs.tool_list() == ["Bash(git:*)", "Read"]
+
+
+def test_git_and_gh_use_the_stage_token_not_the_machine_login() -> None:
+    env = {**os.environ, **executors.git_token_env("ghs_stage_token")}
+    filled = subprocess.run(
+        ["git", "credential", "fill"],
+        input="protocol=https\nhost=github.com\n\n",
+        capture_output=True,
+        text=True,
+        env=env,
+        check=True,
+        timeout=10,
+    ).stdout
+    assert "username=x-access-token" in filled
+    assert "password=ghs_stage_token" in filled
+    assert env["GH_TOKEN"] == "ghs_stage_token"
+
+
+def test_start_inputs_take_the_decrypted_git_token() -> None:
+    inputs = StartSessionInputs.from_execution_properties(
+        {"prompt": "p", "workdir": "/repo", "gitAccessToken": "ghs_x"}
+    )
+    assert inputs.gitAccessToken == "ghs_x"

@@ -23,7 +23,10 @@ def test_publishes_a_factory_executor() -> None:
         "permissionMode",
         "allowedTools",
         "maxTurns",
+        "gitAccessToken",
     }
+    # Sensitive: the stage names an org secret, and Port sends its value encrypted.
+    assert executor["settingsSchema"]["properties"]["gitAccessToken"]["sensitive"] is True
 
 
 def test_publishes_both_actions_with_execution_identities() -> None:
