@@ -1,315 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title>port-cc-executor: Port's software factory runs each stage of a line as a Claude Code session on your own machine</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Port sends each stage of a factory line to Claude Code on your machine: Triage, Plan, Build and Review run as Claude sessions, report back, and the work item ships</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a0e1f"/>
-      <stop offset="1" stop-color="#141a35"/>
-    </linearGradient>
-    <radialGradient id="glowL" cx="0.2" cy="0.3" r="0.6">
-      <stop offset="0" stop-color="#6d5dfc" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#6d5dfc" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowR" cx="0.85" cy="0.55" r="0.55">
-      <stop offset="0" stop-color="#e0875a" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#e0875a" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1c2347"/>
-      <stop offset="1" stop-color="#141a36"/>
-    </linearGradient>
-    <linearGradient id="portStroke" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8b7dff"/>
-      <stop offset="1" stop-color="#4c3fd1"/>
-    </linearGradient>
-    <linearGradient id="macStroke" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0a47a"/>
-      <stop offset="1" stop-color="#b55d36"/>
-    </linearGradient>
-    <linearGradient id="toMac" gradientUnits="userSpaceOnUse" x1="486" y1="0" x2="800" y2="0">
-      <stop offset="0" stop-color="#8b7dff"/>
-      <stop offset="1" stop-color="#f0a47a"/>
-    </linearGradient>
-    <linearGradient id="toPort" gradientUnits="userSpaceOnUse" x1="800" y1="0" x2="486" y2="0">
-      <stop offset="0" stop-color="#f0a47a"/>
-      <stop offset="1" stop-color="#8b7dff"/>
-    </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
-    </filter>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
-    <marker id="headMac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#f0a47a"/>
-    </marker>
-    <marker id="headPort" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#8b7dff"/>
-    </marker>
+    <radialGradient id="glowPort" cx="0.27" cy="0.42" r="0.45"><stop offset="0" stop-color="#8b7dff" stop-opacity="0.16"/><stop offset="1" stop-color="#8b7dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowMac" cx="0.73" cy="0.42" r="0.45"><stop offset="0" stop-color="#e0875a" stop-opacity="0.13"/><stop offset="1" stop-color="#e0875a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="progress" gradientUnits="userSpaceOnUse" x1="420" y1="0" x2="820" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.4" stop-color="#a78bfa"/><stop offset="0.7" stop-color="#34d399"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="blurBig" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 0 0 0 1"/></filter>
   </defs>
 
-  <!-- Backdrop -->
-  <rect width="1280" height="760" rx="28" fill="url(#bg)"/>
-  <rect width="1280" height="760" rx="28" fill="url(#glowL)"/>
-  <rect width="1280" height="760" rx="28" fill="url(#glowR)"/>
-  <g opacity="0.07" stroke="#ffffff">
-    <path d="M0 95 H1280 M0 190 H1280 M0 285 H1280 M0 380 H1280 M0 475 H1280 M0 570 H1280 M0 665 H1280"/>
-    <path d="M160 0 V760 M320 0 V760 M480 0 V760 M640 0 V760 M800 0 V760 M960 0 V760 M1120 0 V760"/>
+  <rect width="1200" height="520" rx="28" fill="#0a0c16"/>
+  <rect width="1200" height="520" rx="28" fill="url(#glowPort)"/>
+  <rect width="1200" height="520" rx="28" fill="url(#glowMac)"/>
+
+  <path d="M398 200 C 520 96, 680 96, 754 196" fill="none" stroke="#262b4d" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path d="M754 248 C 680 352, 520 352, 398 244" fill="none" stroke="#3a2a2a" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <circle r="2.5" fill="#e0875a" opacity="0.5">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M754 248 C 680 352, 520 352, 398 244"/>
+    <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.15;0.8;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="330" cy="222" r="96" fill="#8b7dff" opacity="0" filter="url(#blurBig)"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0571;0.0679;0.1286;0.2143;0.2250;0.2857;0.4143;0.4250;0.4857;0.6571;0.6679;0.7286;1.0000" values="0;0;0.45;0;0;0.45;0;0;0.45;0;0;0.45;0;0" /></circle>
+  <circle cx="330" cy="222" r="96" fill="#34d399" opacity="0" filter="url(#blurBig)"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.8286;0.8571;0.9286;0.9571;1.0000" values="0;0;0.35;0.35;0;0" /></circle>
+  <circle cx="330" cy="222" r="66" fill="#11132a" stroke="#8b7dff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="330" cy="222" r="66" fill="none" stroke="#8b7dff" stroke-width="1.5" opacity="0">
+    <animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0571;0.0679;0.1357;0.2143;0.2250;0.2929;0.4143;0.4250;0.4929;0.6571;0.6679;0.7357;1.0000" values="0;0;1;0;0;1;0;0;1;0;0;1;0;0" />
+    <animate attributeName="r" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0571;0.1357;0.2143;0.2929;0.4143;0.4929;0.6571;0.7357;1.0000" values="66;66;104;66;104;66;104;66;104;104" />
+  </circle>
+  <image x="299.0" y="191.0" width="62" height="62" filter="url(#ink)" href="data:image/png;base64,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"/>
+  <text x="330" y="322" text-anchor="middle" fill="#8e95b8" font-size="14" font-weight="600" letter-spacing="0.5">Port</text>
+
+  <rect x="740" y="127" width="260" height="190" rx="24" fill="#e0875a" opacity="0" filter="url(#blurBig)"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1071;0.1286;0.1286;0.1500;1.0000" values="0;0;0.35;0.35;0;0" /></rect><rect x="740" y="127" width="260" height="190" rx="24" fill="#e0875a" opacity="0" filter="url(#blurBig)"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2643;0.2714;0.2857;0.2929;1.0000" values="0;0;0.35;0.35;0;0" /></rect><rect x="740" y="127" width="260" height="190" rx="24" fill="#e0875a" opacity="0" filter="url(#blurBig)"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4643;0.4857;0.5714;0.5929;1.0000" values="0;0;0.35;0.35;0;0" /></rect><rect x="740" y="127" width="260" height="190" rx="24" fill="#e0875a" opacity="0" filter="url(#blurBig)"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7000;0.7071;0.7214;0.7286;1.0000" values="0.35;0.35;0;0;0.35;0.35" /></rect>
+  <rect x="758" y="144" width="224" height="152" rx="16" fill="#120f19" stroke="#e0875a" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M730 296 H1010 l-16 14 H746 z" fill="#181421" stroke="#e0875a" stroke-opacity="0.35"/>
+  <g>
+    <path d="M52.4285 162.873L98.7844 136.879L99.5485 134.602L98.7844 133.334H96.4921L88.7237 132.862L62.2346 132.153L39.3113 131.207L17.0249 130.026L11.4214 128.844L6.2 121.873L6.7094 118.447L11.4214 115.257L18.171 115.847L33.0711 116.911L55.485 118.447L71.6586 119.392L95.728 121.873H99.5485L100.058 120.337L98.7844 119.392L97.7656 118.447L74.5877 102.732L49.4995 86.1905L36.3823 76.62L29.3779 71.7757L25.8121 67.2858L24.2839 57.3608L30.6515 50.2716L39.3113 50.8623L41.4763 51.4531L50.2636 58.1879L68.9842 72.7209L93.4357 90.6804L97.0015 93.6343L98.4374 92.6652L98.6571 91.9801L97.0015 89.2625L83.757 65.2772L69.621 40.8192L63.2534 30.6579L61.5978 24.632C60.9565 22.1032 60.579 20.0111 60.579 17.4246L67.8381 7.49965L71.9133 6.19995L81.7193 7.49965L85.7946 11.0443L91.9074 24.9865L101.714 46.8451L116.996 76.62L121.453 85.4816L123.873 93.6343L124.764 96.1155H126.292V94.6976L127.566 77.9197L129.858 57.3608L132.15 30.8942L132.915 23.4505L136.608 14.4708L143.994 9.62643L149.725 12.344L154.437 19.0788L153.8 23.4505L150.998 41.6463L145.522 70.1215L141.957 89.2625H143.994L146.414 86.7813L156.093 74.0206L172.266 53.698L179.398 45.6635L187.803 36.802L193.152 32.5484H203.34L210.726 43.6549L207.415 55.1159L196.972 68.3492L188.312 79.5739L175.896 96.2095L168.191 109.585L168.882 110.689L170.738 110.53L198.755 104.504L213.91 101.787L231.994 98.7149L240.144 102.496L241.036 106.395L237.852 114.311L218.495 119.037L195.826 123.645L162.07 131.592L161.696 131.893L162.137 132.547L177.36 133.925L183.855 134.279H199.774L229.447 136.524L237.215 141.605L241.8 147.867L241.036 152.711L229.065 158.737L213.019 154.956L175.45 145.977L162.587 142.787H160.805V143.85L171.502 154.366L191.242 172.089L215.82 195.011L217.094 200.682L213.91 205.172L210.599 204.699L188.949 188.394L180.544 181.069L161.696 165.118H160.422V166.772L164.752 173.152L187.803 207.771L188.949 218.405L187.294 221.832L181.308 223.959L174.813 222.777L161.187 203.754L147.305 182.486L136.098 163.345L134.745 164.2L128.075 235.42L125.019 239.082L117.887 241.8L111.902 237.31L108.718 229.984L111.902 215.452L115.722 196.547L118.779 181.541L121.58 162.873L123.291 156.636L123.14 156.219L121.773 156.449L107.699 175.752L86.304 204.699L69.3663 222.777L65.291 224.431L58.2867 220.768L58.9235 214.27L62.8713 208.48L86.304 178.705L100.44 160.155L109.551 149.507L109.462 147.967L108.959 147.924L46.6977 188.512L35.6182 189.93L30.7788 185.44L31.4156 178.115L33.7079 175.752L52.4285 162.873Z" fill="#D97757" transform="translate(838.0 178.0) scale(0.2581)"/>
+    <animateTransform attributeName="transform" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1071;0.1500;0.2643;0.2929;0.4643;0.5929;0.7071;0.7214;1.0000" values="0 870 210;0 870 210;360 870 210;360 870 210;720 870 210;720 870 210;1080 870 210;1080 870 210;1440 870 210;1440 870 210" type="rotate"/>
+  </g>
+  <rect x="810" y="256" height="4" rx="2" width="0" fill="#e0875a" fill-opacity="0.75"><animate attributeName="width" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1071;0.1429;0.1607;0.2643;0.2857;0.3036;0.4643;0.5857;0.6036;0.7071;0.7143;0.7321;1.0000" values="0;0;120;0;0;120;0;0;120;0;0;120;0;0" /></rect><rect x="810" y="267" height="4" rx="2" width="0" fill="#e0875a" fill-opacity="0.5700000000000001"><animate attributeName="width" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1214;0.1429;0.1607;0.2786;0.2857;0.3036;0.4786;0.5857;0.6036;0.7143;0.7214;0.7321;1.0000" values="0;0;84;0;0;84;0;0;84;0;84;0;0;0" /></rect><rect x="810" y="278" height="4" rx="2" width="0" fill="#e0875a" fill-opacity="0.39"><animate attributeName="width" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1357;0.1429;0.1607;0.2857;0.2929;0.3036;0.4929;0.5857;0.6036;0.7143;0.7321;0.7357;1.0000" values="0;0;104;0;104;0;0;0;104;0;104;0;0;0" /></rect>
+  <text x="870" y="344" text-anchor="middle" fill="#8e95b8" font-size="14" font-weight="600" letter-spacing="0.5">Claude Code · your machine</text>
+
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0571;0.0629;0.1014;0.1071;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#8b7dff" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.0571;0.1071;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.0571;0.1071;1.0000" keyPoints="0;0;1;1"/></circle>
   </g>
 
-  <!-- Heading -->
-  <text x="640" y="52" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" letter-spacing="0.3">Port's software factory, running on your machine</text>
-  <text x="640" y="80" text-anchor="middle" fill="#9aa3c7" font-size="15">Each stage of a line becomes a Claude Code session on your laptop, with your repo, tools and login</text>
-
-  <!-- ============ PORT PANEL ============ -->
-  <g filter="url(#shadow)">
-    <rect x="40" y="110" width="420" height="610" rx="22" fill="url(#panel)" stroke="url(#portStroke)" stroke-width="1.5"/>
-  </g>
-  <g transform="translate(66,138)">
-    <rect width="34" height="34" rx="9" fill="#6d5dfc"/>
-    <path d="M10 24 V10 h8 a5 5 0 0 1 0 10 h-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="46" y="15" fill="#ffffff" font-size="17" font-weight="700">Port</text>
-    <text x="46" y="32" fill="#9aa3c7" font-size="12.5">Software factory · cloud</text>
-  </g>
-  <rect x="318" y="143" width="118" height="24" rx="12" fill="#6d5dfc" fill-opacity="0.18" stroke="#8b7dff" stroke-opacity="0.5"/>
-  <text x="377" y="159" text-anchor="middle" fill="#c9c2ff" font-size="11.5" font-weight="600">line · feature</text>
-
-  <!-- stage spine -->
-  <path d="M88 222 V530" stroke="#3a4479" stroke-width="2" stroke-dasharray="3 5"/>
-
-  <!-- Stages -->
-  <g font-size="14">
-    <!-- Triage -->
-    <g transform="translate(64,198)">
-      <rect width="372" height="52" rx="13" fill="#202a55" stroke="#22d3ee" stroke-opacity="0.55"/>
-      <circle cx="24" cy="26" r="7" fill="#22d3ee"/>
-      <circle cx="24" cy="26" r="12" fill="#22d3ee" opacity="0.25" filter="url(#soft)"/>
-      <text x="44" y="23" fill="#ffffff" font-weight="650">Triage</text>
-      <text x="44" y="40" fill="#8e98c2" font-size="11.5">Is it valid? Ask questions</text>
-      <rect x="252" y="15" width="106" height="22" rx="11" fill="#0d1330" stroke="#3a4479"/>
-      <text x="305" y="30" text-anchor="middle" fill="#a8b3e6" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">external_worker</text>
-    </g>
-    <!-- Plan -->
-    <g transform="translate(64,264)">
-      <rect width="372" height="52" rx="13" fill="#202a55" stroke="#a78bfa" stroke-opacity="0.55"/>
-      <circle cx="24" cy="26" r="7" fill="#a78bfa"/>
-      <text x="44" y="23" fill="#ffffff" font-weight="650">Plan</text>
-      <text x="44" y="40" fill="#8e98c2" font-size="11.5">Plan · your approval</text>
-      <rect x="252" y="15" width="106" height="22" rx="11" fill="#0d1330" stroke="#3a4479"/>
-      <text x="305" y="30" text-anchor="middle" fill="#a8b3e6" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">external_worker</text>
-    </g>
-    <!-- Build -->
-    <g transform="translate(64,330)">
-      <rect width="372" height="52" rx="13" fill="#24305f" stroke="#34d399" stroke-width="1.6"/>
-      <circle cx="24" cy="26" r="7" fill="#34d399">
-        <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
-      </circle>
-      <text x="44" y="23" fill="#ffffff" font-weight="650">Build</text>
-      <text x="44" y="40" fill="#8e98c2" font-size="11.5">Code, tests, open the PR</text>
-      <rect x="252" y="15" width="106" height="22" rx="11" fill="#0f3b2e" stroke="#34d399" stroke-opacity="0.7"/>
-      <text x="305" y="30" text-anchor="middle" fill="#7ff0c2" font-size="10.5" font-weight="600">● running</text>
-    </g>
-    <!-- Review -->
-    <g transform="translate(64,396)">
-      <rect width="372" height="52" rx="13" fill="#202a55" stroke="#f59e0b" stroke-opacity="0.55"/>
-      <circle cx="24" cy="26" r="7" fill="#f59e0b"/>
-      <text x="44" y="23" fill="#ffffff" font-weight="650">Review PR</text>
-      <text x="44" y="40" fill="#8e98c2" font-size="11.5">Review comments · approval</text>
-      <rect x="252" y="15" width="106" height="22" rx="11" fill="#0d1330" stroke="#3a4479"/>
-      <text x="305" y="30" text-anchor="middle" fill="#a8b3e6" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">external_worker</text>
-    </g>
-    <!-- Merge -->
-    <g transform="translate(64,462)">
-      <rect width="372" height="52" rx="13" fill="#1a2148" stroke="#3a4479" stroke-dasharray="4 4"/>
-      <circle cx="24" cy="26" r="7" fill="#64748b"/>
-      <text x="44" y="23" fill="#cfd5f1" font-weight="650">Wait for PR merge</text>
-      <text x="44" y="40" fill="#7d86ad" font-size="11.5">Watches the PR in the catalog</text>
-      <rect x="252" y="15" width="106" height="22" rx="11" fill="#0d1330" stroke="#3a4479"/>
-      <text x="305" y="30" text-anchor="middle" fill="#7d86ad" font-size="10.5">checkpoint</text>
-    </g>
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1500;0.1557;0.1800;0.1857;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#22d3ee" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.1500;0.1857;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.1500;0.1857;1.0000" keyPoints="0;0;1;1"/></circle>
   </g>
 
-  <!-- Catalog -->
-  <g transform="translate(64,540)">
-    <rect width="372" height="156" rx="15" fill="#11173a" stroke="#2c3566"/>
-    <text x="18" y="28" fill="#ffffff" font-size="13.5" font-weight="700">Catalog</text>
-    <text x="80" y="28" fill="#7d86ad" font-size="11.5">synced from your machine</text>
-    <g font-size="12">
-      <rect x="16" y="42" width="164" height="46" rx="10" fill="#1d2550"/>
-      <text x="30" y="61" fill="#c9c2ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">_agent</text>
-      <text x="30" y="78" fill="#9aa3c7" font-size="11">name · model · instructions</text>
-      <rect x="192" y="42" width="164" height="46" rx="10" fill="#1d2550"/>
-      <text x="206" y="61" fill="#c9c2ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">_agent_session</text>
-      <text x="206" y="78" fill="#9aa3c7" font-size="11">status · tokens · cost · PRs</text>
-      <rect x="16" y="98" width="340" height="44" rx="10" fill="#1d2550"/>
-      <text x="30" y="116" fill="#ffffff" font-size="12" font-weight="600">Manage agents from Port</text>
-      <text x="30" y="133" fill="#9aa3c7" font-size="11">Create · Update · Archive Claude Code agent workflows</text>
-    </g>
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2143;0.2200;0.2586;0.2643;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#8b7dff" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.2143;0.2643;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.2143;0.2643;1.0000" keyPoints="0;0;1;1"/></circle>
   </g>
 
-  <!-- ============ CONNECTIONS ============ -->
-  <g font-size="12.5">
-    <!-- 1: poll -->
-    <path d="M800 214 H486" stroke="url(#toPort)" stroke-width="2.4" fill="none" stroke-dasharray="8 7" marker-end="url(#headPort)">
-      <animate attributeName="stroke-dashoffset" from="0" to="30" dur="1.2s" repeatCount="indefinite"/>
-    </path>
-    <circle r="4.5" fill="#ffd2bb">
-      <animateMotion dur="2.4s" repeatCount="indefinite" path="M800 214 H486"/>
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2929;0.2986;0.3229;0.3286;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#a78bfa" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.2929;0.3286;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.2929;0.3286;1.0000" keyPoints="0;0;1;1"/></circle>
+  </g>
+
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4143;0.4200;0.4586;0.4643;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#8b7dff" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.4143;0.4643;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.4143;0.4643;1.0000" keyPoints="0;0;1;1"/></circle>
+  </g>
+
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.5929;0.5986;0.6229;0.6286;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#34d399" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.5929;0.6286;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.5929;0.6286;1.0000" keyPoints="0;0;1;1"/></circle>
+  </g>
+
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6571;0.6629;0.7014;0.7071;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#8b7dff" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.6571;0.7071;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M398 200 C 520 96, 680 96, 754 196" keyTimes="0.0000;0.6571;0.7071;1.0000" keyPoints="0;0;1;1"/></circle>
+  </g>
+
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7214;0.7271;0.7514;0.7571;1.0000" values="0;0;1;1;0;0" />
+    <circle r="16" fill="#f59e0b" opacity="0.28" filter="url(#blur)"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.7214;0.7571;1.0000" keyPoints="0;0;1;1"/></circle>
+    <circle r="5" fill="#ffffff"><animateMotion dur="14.0s" repeatCount="indefinite" calcMode="linear" path="M754 248 C 680 352, 520 352, 398 244" keyTimes="0.0000;0.7214;0.7571;1.0000" keyPoints="0;0;1;1"/></circle>
+  </g>
+
+  <rect x="420" y="429" width="400" height="2" rx="1" fill="#22264a"/>
+  <rect x="420" y="429" height="2" rx="1" width="0" fill="url(#progress)"><animate attributeName="width" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0571;0.1857;0.3857;0.6286;0.8000;0.8286;0.9571;1.0000" values="0;0;100;200;300;300;400;400;0" /></rect>
+
+  <circle cx="420" cy="430" r="7" fill="#0a0c16" stroke="#353b66" stroke-width="1.5"/>
+  <circle cx="420" cy="430" r="7" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0571;0.0643;0.1793;0.1864;1.0000" values="0;0;1;1;0;0" />
+    <animate attributeName="r" values="7;15" dur="1s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="1;0" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="420" cy="430" r="7" fill="#22d3ee" opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1857;0.1943;0.9486;0.9571;1.0000" values="0;0;1;1;0;0" /></circle>
+  <text x="420" y="460" text-anchor="middle" fill="#5d6488" font-size="11.5" font-weight="600" letter-spacing="0.4">Triage</text>
+
+  <circle cx="520" cy="430" r="7" fill="#0a0c16" stroke="#353b66" stroke-width="1.5"/>
+  <circle cx="520" cy="430" r="7" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2143;0.2214;0.3221;0.3293;1.0000" values="0;0;1;1;0;0" />
+    <animate attributeName="r" values="7;15" dur="1s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="1;0" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="520" cy="430" r="7" fill="#fbbf24" opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.3286;0.3357;0.3786;0.3857;1.0000" values="0;0;1;1;0;0" /><animate attributeName="r" values="6;8;6" dur="0.7s" repeatCount="indefinite"/></circle>
+  <circle cx="520" cy="430" r="7" fill="#a78bfa" opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.3857;0.3943;0.9486;0.9571;1.0000" values="0;0;1;1;0;0" /></circle>
+  <text x="520" y="460" text-anchor="middle" fill="#5d6488" font-size="11.5" font-weight="600" letter-spacing="0.4">Plan</text>
+
+  <circle cx="620" cy="430" r="7" fill="#0a0c16" stroke="#353b66" stroke-width="1.5"/>
+  <circle cx="620" cy="430" r="7" fill="none" stroke="#34d399" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4143;0.4214;0.6221;0.6293;1.0000" values="0;0;1;1;0;0" />
+    <animate attributeName="r" values="7;15" dur="1s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="1;0" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="620" cy="430" r="7" fill="#34d399" opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6286;0.6371;0.9486;0.9571;1.0000" values="0;0;1;1;0;0" /></circle>
+  <text x="620" y="460" text-anchor="middle" fill="#5d6488" font-size="11.5" font-weight="600" letter-spacing="0.4">Build</text>
+
+  <circle cx="720" cy="430" r="7" fill="#0a0c16" stroke="#353b66" stroke-width="1.5"/>
+  <circle cx="720" cy="430" r="7" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6571;0.6643;0.7507;0.7579;1.0000" values="0;0;1;1;0;0" />
+    <animate attributeName="r" values="7;15" dur="1s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="1;0" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="720" cy="430" r="7" fill="#fbbf24" opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7571;0.7643;0.7929;0.8000;1.0000" values="0;0;1;1;0;0" /><animate attributeName="r" values="6;8;6" dur="0.7s" repeatCount="indefinite"/></circle>
+  <circle cx="720" cy="430" r="7" fill="#f59e0b" opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.8000;0.8086;0.9486;0.9571;1.0000" values="0;0;1;1;0;0" /></circle>
+  <text x="720" y="460" text-anchor="middle" fill="#5d6488" font-size="11.5" font-weight="600" letter-spacing="0.4">Review</text>
+
+  <circle cx="820" cy="430" r="11" fill="#0a0c16" stroke="#353b66" stroke-width="1.5"/>
+  <g opacity="0"><animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.8286;0.8429;0.9429;0.9571;1.0000" values="0;0;1;1;0;0" />
+    <circle cx="820" cy="430" r="11" fill="#34d399"/>
+    <path d="M815 430 l3.5 3.5 l6.5 -7" fill="none" stroke="#0a0c16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="820" cy="430" r="11" fill="none" stroke="#34d399" stroke-width="2">
+      <animate attributeName="r" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.8286;0.9143;1.0000" values="11;11;24;24" />
+      <animate attributeName="stroke-opacity" dur="14.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.8286;0.9143;1.0000" values="0.9;0.9;0;0" />
     </circle>
-    <text x="643" y="202" text-anchor="middle" fill="#ffffff" font-weight="650"><tspan fill="#f0a47a">①</tspan> Polls Port for runs</text>
-    <text x="643" y="236" text-anchor="middle" fill="#8e98c2" font-size="11.5">outbound HTTPS only</text>
-
-    <!-- 2: dispatch -->
-    <path d="M486 296 H800" stroke="url(#toMac)" stroke-width="2.4" fill="none" stroke-dasharray="8 7" marker-end="url(#headMac)">
-      <animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.2s" repeatCount="indefinite"/>
-    </path>
-    <circle r="4.5" fill="#d9d3ff">
-      <animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M486 296 H800"/>
-    </circle>
-    <text x="643" y="284" text-anchor="middle" fill="#ffffff" font-weight="650"><tspan fill="#8b7dff">②</tspan> Start · resume · cancel</text>
-    <text x="643" y="318" text-anchor="middle" fill="#8e98c2" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">prompt · task · stage settings</text>
-
-    <!-- 3: report -->
-    <path d="M800 378 H486" stroke="url(#toPort)" stroke-width="2.4" fill="none" stroke-dasharray="8 7" marker-end="url(#headPort)">
-      <animate attributeName="stroke-dashoffset" from="0" to="30" dur="1.2s" repeatCount="indefinite"/>
-    </path>
-    <circle r="4.5" fill="#ffd2bb">
-      <animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M800 378 H486"/>
-    </circle>
-    <text x="643" y="366" text-anchor="middle" fill="#ffffff" font-weight="650"><tspan fill="#f0a47a">③</tspan> Reports progress &amp; outcome</text>
-    <text x="643" y="400" text-anchor="middle" fill="#8e98c2" font-size="11.5">through Port MCP, as the stage's identity</text>
-
-    <!-- 4: sync -->
-    <path d="M800 460 H486" stroke="url(#toPort)" stroke-width="2.4" fill="none" stroke-dasharray="8 7" marker-end="url(#headPort)">
-      <animate attributeName="stroke-dashoffset" from="0" to="30" dur="1.2s" repeatCount="indefinite"/>
-    </path>
-    <circle r="4.5" fill="#ffd2bb">
-      <animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M800 460 H486"/>
-    </circle>
-    <text x="643" y="448" text-anchor="middle" fill="#ffffff" font-weight="650"><tspan fill="#f0a47a">④</tspan> Syncs agents &amp; sessions</text>
-    <text x="643" y="482" text-anchor="middle" fill="#8e98c2" font-size="11.5">tokens, cost, branches, PRs</text>
-
-    <!-- NAT badge -->
-    <g transform="translate(531,530)">
-      <rect width="224" height="64" rx="16" fill="#0f1531" stroke="#2c3566"/>
-      <path d="M26 18 l12 5 v9 c0 8 -5 13 -12 16 c-7 -3 -12 -8 -12 -16 v-9 z" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M21 32 l4 4 l7 -8" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="52" y="28" fill="#ffffff" font-size="12.5" font-weight="650">No inbound ports</text>
-      <text x="52" y="46" fill="#8e98c2" font-size="11">Works on a laptop behind NAT</text>
-    </g>
-    <g transform="translate(531,608)">
-      <rect width="224" height="64" rx="16" fill="#0f1531" stroke="#2c3566"/>
-      <circle cx="26" cy="32" r="11" fill="none" stroke="#f0a47a" stroke-width="2"/>
-      <path d="M26 25 v8 l5 3" fill="none" stroke="#f0a47a" stroke-width="2" stroke-linecap="round"/>
-      <text x="52" y="28" fill="#ffffff" font-size="12.5" font-weight="650">Your Claude login</text>
-      <text x="52" y="46" fill="#8e98c2" font-size="11">Like typing claude in a terminal</text>
-    </g>
   </g>
-
-  <!-- ============ MAC PANEL ============ -->
-  <g filter="url(#shadow)">
-    <rect x="820" y="110" width="420" height="566" rx="22" fill="url(#panel)" stroke="url(#macStroke)" stroke-width="1.5"/>
-    <!-- laptop base -->
-    <path d="M790 676 H1270 l-22 30 H812 z" fill="#232a4d" stroke="#3a4479"/>
-    <rect x="985" y="676" width="90" height="7" rx="3.5" fill="#11173a"/>
-  </g>
-  <!-- window chrome -->
-  <circle cx="846" cy="134" r="5.5" fill="#ff5f57"/>
-  <circle cx="864" cy="134" r="5.5" fill="#febc2e"/>
-  <circle cx="882" cy="134" r="5.5" fill="#28c840"/>
-  <text x="1030" y="139" text-anchor="middle" fill="#9aa3c7" font-size="12.5" font-weight="600">Your machine</text>
-  <path d="M820 152 H1240" stroke="#2c3566"/>
-
-  <!-- integration -->
-  <g transform="translate(842,168)">
-    <rect width="376" height="62" rx="14" fill="#2a2140" stroke="#f0a47a" stroke-opacity="0.65"/>
-    <rect x="14" y="13" width="36" height="36" rx="10" fill="#e0875a"/>
-    <text x="32" y="37" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800">◆</text>
-    <text x="62" y="28" fill="#ffffff" font-size="15" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">port-cc-executor</text>
-    <text x="62" y="47" fill="#b9a9c9" font-size="11.5">Ocean integration · runs locally</text>
-    <rect x="292" y="20" width="70" height="22" rx="11" fill="#0f3b2e" stroke="#34d399" stroke-opacity="0.7"/>
-    <circle cx="306" cy="31" r="4" fill="#34d399">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>
-    </circle>
-    <text x="316" y="35" fill="#7ff0c2" font-size="10.5" font-weight="600">polling</text>
-  </g>
-
-  <!-- agents -->
-  <text x="844" y="256" fill="#9aa3c7" font-size="11.5" font-weight="700" letter-spacing="1.2">AGENTS</text>
-  <g transform="translate(842,266)" font-size="11.5">
-    <g>
-      <rect width="118" height="66" rx="12" fill="#1f2752" stroke="#3a4479"/>
-      <text x="12" y="23" fill="#ffffff" font-weight="650" font-size="12.5">Claude Code</text>
-      <text x="12" y="40" fill="#9aa3c7">default</text>
-      <rect x="12" y="46" width="44" height="14" rx="7" fill="#e0875a" fill-opacity="0.22"/>
-      <text x="34" y="57" text-anchor="middle" fill="#f6b894" font-size="9.5" font-weight="600">opus</text>
-    </g>
-    <g transform="translate(129,0)">
-      <rect width="118" height="66" rx="12" fill="#1f2752" stroke="#34d399" stroke-opacity="0.6"/>
-      <text x="12" y="23" fill="#ffffff" font-weight="650" font-size="12.5">Builder</text>
-      <text x="12" y="40" fill="#9aa3c7">acceptEdits</text>
-      <rect x="12" y="46" width="44" height="14" rx="7" fill="#e0875a" fill-opacity="0.22"/>
-      <text x="34" y="57" text-anchor="middle" fill="#f6b894" font-size="9.5" font-weight="600">opus</text>
-    </g>
-    <g transform="translate(258,0)">
-      <rect width="118" height="66" rx="12" fill="#1f2752" stroke="#3a4479"/>
-      <text x="12" y="23" fill="#ffffff" font-weight="650" font-size="12.5">Reviewer</text>
-      <text x="12" y="40" fill="#9aa3c7">read-only</text>
-      <rect x="12" y="46" width="52" height="14" rx="7" fill="#e0875a" fill-opacity="0.22"/>
-      <text x="38" y="57" text-anchor="middle" fill="#f6b894" font-size="9.5" font-weight="600">sonnet</text>
-    </g>
-  </g>
-
-  <!-- sessions terminal -->
-  <text x="844" y="358" fill="#9aa3c7" font-size="11.5" font-weight="700" letter-spacing="1.2">SESSIONS</text>
-  <g transform="translate(842,368)">
-    <rect width="376" height="214" rx="13" fill="#070a17" stroke="#2c3566"/>
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
-      <!-- row: triage -->
-      <circle cx="18" cy="24" r="5" fill="#22d3ee"/>
-      <text x="32" y="28" fill="#ffffff">Triage</text>
-      <text x="104" y="28" fill="#6b7499">claude -p --session-id 7f3c…</text>
-      <text x="362" y="28" text-anchor="end" fill="#8e98c2">ended</text>
-      <path d="M14 44 H362" stroke="#151b36"/>
-      <!-- row: plan -->
-      <circle cx="18" cy="64" r="5" fill="#a78bfa"/>
-      <text x="32" y="68" fill="#ffffff">Plan</text>
-      <text x="104" y="68" fill="#6b7499">claude -p --session-id 2b9e…</text>
-      <text x="362" y="68" text-anchor="end" fill="#8e98c2">ended</text>
-      <path d="M14 84 H362" stroke="#151b36"/>
-      <!-- row: build -->
-      <rect x="6" y="90" width="364" height="34" rx="8" fill="#0f2a22"/>
-      <circle cx="18" cy="107" r="5" fill="#34d399">
-        <animate attributeName="r" values="5;7;5" dur="1.6s" repeatCount="indefinite"/>
-      </circle>
-      <text x="32" y="111" fill="#ffffff" font-weight="700">Build</text>
-      <text x="104" y="111" fill="#9fe9c9">claude -p --resume 91ab…</text>
-      <text x="362" y="111" text-anchor="end" fill="#34d399" font-weight="700">running</text>
-      <!-- live output -->
-      <text x="32" y="146" fill="#6b7499">›</text>
-      <text x="46" y="146" fill="#c3cae8">Edit src/consumer.js</text>
-      <text x="32" y="166" fill="#6b7499">›</text>
-      <text x="46" y="166" fill="#c3cae8">Bash(npm test) <tspan fill="#34d399">✓ 142 passing</tspan></text>
-      <text x="32" y="186" fill="#6b7499">›</text>
-      <text x="46" y="186" fill="#c3cae8">Bash(gh pr create)<tspan fill="#f6b894"> → #92</tspan></text>
-      <rect x="46" y="194" width="8" height="13" fill="#c3cae8">
-        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-  </g>
-
-  <!-- repo + github -->
-  <g transform="translate(842,596)">
-    <rect width="376" height="60" rx="13" fill="#1f2752" stroke="#3a4479"/>
-    <path d="M18 22 h10 l4 4 h12 v16 h-26 z" fill="none" stroke="#9aa3c7" stroke-width="1.8" stroke-linejoin="round"/>
-    <text x="58" y="27" fill="#ffffff" font-size="12.5" font-weight="650" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">~/src/pulsar-flex</text>
-    <text x="58" y="45" fill="#9aa3c7" font-size="11">your clone · git &amp; gh</text>
-    <path d="M226 30 H276" stroke="#9aa3c7" stroke-width="1.8" marker-end="url(#headMac)" stroke-dasharray="4 4">
-      <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1s" repeatCount="indefinite"/>
-    </path>
-    <g transform="translate(290,14)">
-      <circle cx="16" cy="16" r="16" fill="#ffffff"/>
-      <path d="M16 6.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1.1-4.3-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.6 0 3.7-2.2 4.5-4.3 4.7.3.3.6.9.6 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 16 6.5z" fill="#0a0e1f"/>
-      <text x="42" y="21" fill="#ffffff" font-size="12" font-weight="650">PR</text>
-    </g>
-  </g>
+  <text x="820" y="460" text-anchor="middle" fill="#5d6488" font-size="11.5" font-weight="600" letter-spacing="0.4">Shipped</text>
 </svg>

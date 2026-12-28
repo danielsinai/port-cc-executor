@@ -6,7 +6,7 @@ laptop. It works in your clone, with your tools and your `claude` login, and rep
 to Port as it goes.
 
 <p align="center">
-  <img src="docs/how-it-works.svg" alt="Port's factory line on the left, with Triage, Plan, Build, Review PR and Wait for PR merge stages. On the right, your machine runs port-cc-executor, its Claude Code agents, and one Claude session per stage. Between them: the integration polls Port for runs, Port sends start, resume and cancel, the agent reports progress and outcome through Port MCP, and agents and sessions sync to Port's catalog." width="100%">
+  <img src="docs/how-it-works.svg" alt="Animation: Port sends each stage of a factory line (Triage, Plan, Build, Review) to Claude Code on your machine; each Claude session reports back, the stage fills in, and the work item ships." width="100%">
 </p>
 
 ## How it works
