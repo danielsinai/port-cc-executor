@@ -65,3 +65,6 @@ def test_default_mapping_writes_agents_and_linked_sessions() -> None:
     assert by_kind["session"]["relations"]["agent"] == by_kind["agent"]["identifier"].replace(
         ".id", ".agent_id"
     )
+    # _agent and _agent_session only accept known providers; any custom executor is external_agent.
+    assert by_kind["agent"]["properties"]["provider"] == '"external_agent"'
+    assert by_kind["session"]["properties"]["provider"] == '"external_agent"'

@@ -175,13 +175,13 @@ with a self-service trigger and an integration action node
 usage and cost from Claude's `stream-json` result.
 
 Both are written to Port as `_agent` and `_agent_session` entities when they change, and
-on each resync (`OCEAN__SCHEDULED_RESYNC_INTERVAL`), with provider `claude_code` and
-identifiers `claude_code:<id>`. The factory links a stage run to its session by
-`external_id`, which is the `sessionId`.
+on each resync (`OCEAN__SCHEDULED_RESYNC_INTERVAL`), with provider `external_agent` (the
+provider Port uses for every custom executor) and identifiers `claude_code:<id>`. The
+factory links a stage run to its session by `external_id`, which is the `sessionId`.
 
-> Port only accepts six built-in providers on `_agent` and `_agent_session` until
-> port-labs/Port#26422 ships and the factory blueprints of the org are migrated. Until
-> then Port rejects these entities. The integration logs it and keeps working.
+> Port rejects a session whose agent isn't in the catalog yet, because these blueprints
+> can't create missing related entities. On a first sync the sessions may fail once and
+> land on the next resync, after their agents.
 
 ## Known limits
 

@@ -11,7 +11,7 @@ resources:
           title: .name
           blueprint: '"_agent"'
           properties:
-            provider: .provider
+            provider: '"external_agent"'
             external_id: .id
             description: '"Claude Code, running on a developer machine"'
             provider_status: .status
@@ -32,7 +32,7 @@ resources:
           title: .title
           blueprint: '"_agent_session"'
           properties:
-            provider: .provider
+            provider: '"external_agent"'
             external_id: .id
             provider_status: .status
             started_at: .started_at
